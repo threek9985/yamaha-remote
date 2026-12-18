@@ -17,6 +17,31 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Fix AndroidManifest.xml
+        run: |
+          python3 -c '
+          content = """<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.""" + """https://android.com">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application
+                  android:label="Yamaha RX-V6A"
+                  android:usesCleartextTraffic="true"
+                  android:theme="@android:style/Theme.NoTitleBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          """
+          with open("app/src/main/AndroidManifest.xml", "w") as f:
+              f.write(content)
+          '
+
       - name: Accept Android SDK Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
