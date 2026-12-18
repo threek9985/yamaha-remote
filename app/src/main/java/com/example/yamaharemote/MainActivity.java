@@ -242,236 +242,206 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams muteParams = new LinearLayout.LayoutParams(dp(120), dp(38));
         muteParams.topMargin = dp(6);
         muteBtn.setLayoutParams(muteParams);
+        muteBtn.setOnClickListener(v -> sendApiCommand("setMute?enable=" + (!isMuted)));
         volCard.addView(muteBtn);
-        remoteContainer.addView(volCard);
-
-        // Card 3: INPUT SELECTOR
-        LinearLayout inputCard = makeCardLayout();
-        inputCard.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams inputCardParams = (LinearLayout.LayoutParams) inputCard.getLayoutParams();
-        inputCardParams.topMargin = dp(12);
-
-        TextView inputHeader = new TextView(this);
-        inputHeader.setText("INPUT SELECTOR");
-        inputHeader.setTextColor(Color.parseColor("#8B949E"));
-        inputHeader.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        inputHeader.setTypeface(Typeface.DEFAULT_BOLD);
-        inputHeader.setPadding(0, 0, 0, dp(10));
-        inputCard.addView(inputHeader);
-
-        for (int row = 0; row < 2; row++) {
-            LinearLayout gridRow = new LinearLayout(this);
-            gridRow.setOrientation(LinearLayout.HORIZONTAL);
-            if (row == 1) {
-                LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-                rp.topMargin = dp(8);
-                gridRow.setLayoutParams(rp);
-            }
-            for (int col = 0; col < 3; col++) {
-                int idx = row * 3 + col;
-                final String code = inputCodes[idx];
-                final String label = inputLabels[idx];
-
-                Button btn = new Button(this);
-                btn.setText(label);
-                btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-                btn.setTypeface(Typeface.DEFAULT_BOLD);
-                btn.setAllCaps(false);
-                LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(0, dp(44), 1f);
-                if (col > 0) bp.leftMargin = dp(8);
-                btn.setLayoutParams(bp);
-                btn.setOnClickListener(v -> sendApiCommand("setInput?input=" + code));
-
-                inputButtons.put(code, btn);
-                gridRow.addView(btn);
-            }
-            inputCard.addView(gridRow);
-        }
-        updateInputButtonStyles();
-        remoteContainer.addView(inputCard);
-
-        // Card 4: SOUND PROGRAM
-        LinearLayout soundCard = makeCardLayout();
-        soundCard.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams soundCardParams = (LinearLayout.LayoutParams) soundCard.getLayoutParams();
-        soundCardParams.topMargin = dp(12);
-
-        TextView soundHeader = new TextView(this);
-        soundHeader.setText("SOUND PROGRAM");
-        soundHeader.setTextColor(Color.parseColor("#8B949E"));
-        soundHeader.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        soundHeader.setTypeface(Typeface.DEFAULT_BOLD);
-        soundHeader.setPadding(0, 0, 0, dp(8));
-        soundCard.addView(soundHeader);
-
-        LinearLayout soundRow = new LinearLayout(this);
-        soundRow.setOrientation(LinearLayout.HORIZONTAL);
-        soundRow.setGravity(Gravity.CENTER_VERTICAL);
-
-        Button prevSoundBtn = makeSquareNavButton("‹");
-        prevSoundBtn.setOnClickListener(v -> cycleSoundProgram(-1));
-
-        LinearLayout soundCenter = new LinearLayout(this);
-        soundCenter.setOrientation(LinearLayout.VERTICAL);
-        soundCenter.setGravity(Gravity.CENTER);
-        soundCenter.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-
-        soundProgramText = new TextView(this);
-        soundProgramText.setText("Sci-Fi");
-        soundProgramText.setTextColor(Color.WHITE);
-        soundProgramText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        soundProgramText.setTypeface(Typeface.DEFAULT_BOLD);
-        soundProgramText.setGravity(Gravity.CENTER);
-
-        TextView soundSub = new TextView(this);
-        soundSub.setText("DSP Sound Mode");
-        soundSub.setTextColor(Color.parseColor("#8B949E"));
-        soundSub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        soundSub.setGravity(Gravity.CENTER);
-
-        soundCenter.addView(soundProgramText);
-        soundCenter.addView(soundSub);
-
-        Button nextSoundBtn = makeSquareNavButton("›");
-        nextSoundBtn.setOnClickListener(v -> cycleSoundProgram(1));
-
-        soundRow.addView(prevSoundBtn);
-        soundRow.addView(soundCenter);
-        soundRow.addView(nextSoundBtn);
-        soundCard.addView(soundRow);
-        remoteContainer.addView(soundCard);
-
-        remoteScrollView.addView(remoteContainer);
-        contentFrame.addView(remoteScrollView);
-
-        // --- B. WEB SETUP VIEW ---
-        webView = new WebView(this);
-        webView.setVisibility(View.GONE);
-        WebSettings settings = webView.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
-        settings.setLoadWithOverviewMode(true);
-        settings.setUseWideViewPort(true);
-        settings.setBuiltInZoomControls(true);
-        settings.setDisplayZoomControls(false);
-        webView.setWebViewClient(new WebViewClient());
-        webView.loadUrl(SETUP_URL);
-        contentFrame.addView(webView);
-
-        root.addView(contentFrame);
-
-        // 3. Bottom Tab Bar
-        LinearLayout bottomBar = new LinearLayout(this);
-        bottomBar.setOrientation(LinearLayout.HORIZONTAL);
-        bottomBar.setBackgroundColor(Color.parseColor("#131820"));
-        bottomBar.setPadding(0, dp(10), 0, dp(10));
-
-        tabRemoteBtn = new TextView(this);
-        tabRemoteBtn.setText("🎛  REMOTE");
-        tabRemoteBtn.setGravity(Gravity.CENTER);
-        tabRemoteBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        tabRemoteBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        tabRemoteBtn.setLayoutParams(new LinearLayout.LayoutParams(0, dp(36), 1f));
-        tabRemoteBtn.setOnClickListener(v -> switchTab(true));
-
-        tabSetupBtn = new TextView(this);
-        tabSetupBtn.setText("⚙  WEB SETUP");
-        tabSetupBtn.setGravity(Gravity.CENTER);
-        tabSetupBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        tabSetupBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        tabSetupBtn.setLayoutParams(new LinearLayout.LayoutParams(0, dp(36), 1f));
-        tabSetupBtn.setOnClickListener(v -> switchTab(false));
-
-        bottomBar.addView(tabRemoteBtn);
-        bottomBar.addView(tabSetupBtn);
-        root.addView(bottomBar);
-
-        setContentView(root);
-        switchTab(true);
-        fetchReceiverStatus();
-    }
-
-    private void switchTab(boolean showRemote) {
-        if (showRemote) {
-            remoteScrollView.setVisibility(View.VISIBLE);
-            webView.setVisibility(View.GONE);
-            tabRemoteBtn.setTextColor(Color.parseColor("#26C6DA"));
-            tabSetupBtn.setTextColor(Color.parseColor("#8B949E"));
-            fetchReceiverStatus();
-        } else {
-            remoteScrollView.setVisibility(View.GONE);
-            webView.setVisibility(View.VISIBLE);
-            tabRemoteBtn.setTextColor(Color.parseColor("#8B949E"));
-            tabSetupBtn.setTextColor(Color.parseColor("#26C6DA"));
-        }
-    }
-
-    private void cycleSoundProgram(int delta) {
-        soundProgramIndex = (soundProgramIndex + delta + soundProgramCodes.length) % soundProgramCodes.length;
-        String code = soundProgramCodes[soundProgramIndex];
-        String label = soundProgramLabels[soundProgramIndex];
-        soundProgramText.setText(label);
-        sendApiCommand("setSoundProgram?program=" + code);
-    }
-
-    private void sendApiCommand(String endpoint) {
-        executor.execute(() -> {
-            try {
-                URL url = new URL(API_BASE + endpoint);
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                conn.setConnectTimeout(2500);
-                conn.setReadTimeout(2500);
-                conn.setRequestMethod("GET");
-                int code = conn.getResponseCode();
-                conn.disconnect();
-                if (code == 200) {
-                    Thread.sleep(150);
-                    fetchReceiverStatus();
-                } else {
-                    showToast("명령 응답 오류 (" + code + ")");
-                }
-            } catch (Exception e) {
-                showToast("RX-V6A 연결 실패 (Wi-Fi 및 IP 확인)");
-            }
-        });
-    }
-
-    private void fetchReceiverStatus() {
-        executor.execute(() -> {
-            try {
-                URL url = new URL(API_BASE + "getStatus");
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                conn.setConnectTimeout(2500);
-                conn.setReadTimeout(2500);
-                conn.setRequestMethod("GET");
-
-                BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-                StringBuilder sb = new StringBuilder();
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    sb.append(line);
-                }
-                reader.close();
-                conn.disconnect();
-
-                JSONObject json = new JSONObject(sb.toString());
-                final String power = json.optString("power", "standby");
-                final int vol = json.optInt("volume", 91);
-                final int maxVol = json.optInt("max_volume", 161);
-                final boolean mute = json.optBoolean("mute", false);
-                final String input = json.optString("input", "hdmi1");
-                final String program = json.optString("sound_program", "sci-fi");
-
-                mainHandler.post(() -> {
-                    isPowerOn = "on".equalsIgnoreCase(power);
-                    currentVolume = vol;
-                    maxVolume = maxVol > 0 ? maxVol : 161;
-                    isMuted = mute;
-                    currentInput = input.toLowerCase(Locale.US);
-
-                    statusText.setText("MAIN ZONE • CONNECTED");
-                    statusText.setTextColor(Color.parseColor("#26C6DA"));
+remoteContainer.addView(volCard);
+// Card 3: INPUT SELECTOR
+LinearLayout inputCard = makeCardLayout();
+inputCard.setOrientation(LinearLayout.VERTICAL);
+LinearLayout.LayoutParams inputCardParams = (LinearLayout.LayoutParams) inputCard.getLayoutParams();
+inputCardParams.topMargin = dp(12);
+TextView inputHeader = new TextView(this);
+inputHeader.setText("INPUT SELECTOR");
+inputHeader.setTextColor(Color.parseColor("#8B949E"));
+inputHeader.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+inputHeader.setTypeface(Typeface.DEFAULT_BOLD);
+inputHeader.setPadding(0, 0, 0, dp(10));
+inputCard.addView(inputHeader);
+for (int row = 0; row < 2; row++) {
+LinearLayout gridRow = new LinearLayout(this);
+gridRow.setOrientation(LinearLayout.HORIZONTAL);
+if (row == 1) {
+LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
+LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+rp.topMargin = dp(8);
+gridRow.setLayoutParams(rp);
+}
+for (int col = 0; col < 3; col++) {
+int idx = row * 3 + col;
+final String code = inputCodes[idx];
+final String label = inputLabels[idx];
+Button btn = new Button(this);
+btn.setText(label);
+btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+btn.setTypeface(Typeface.DEFAULT_BOLD);
+btn.setAllCaps(false);
+LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+if (col > 0) bp.leftMargin = dp(8);
+btn.setLayoutParams(bp);
+btn.setOnClickListener(v -> sendApiCommand("setInput?input=" + code));
+inputButtons.put(code, btn);
+gridRow.addView(btn);
+}
+inputCard.addView(gridRow);
+}
+updateInputButtonStyles();
+remoteContainer.addView(inputCard);
+// Card 4: SOUND PROGRAM
+LinearLayout soundCard = makeCardLayout();
+soundCard.setOrientation(LinearLayout.VERTICAL);
+LinearLayout.LayoutParams soundCardParams = (LinearLayout.LayoutParams) soundCard.getLayoutParams();
+soundCardParams.topMargin = dp(12);
+TextView soundHeader = new TextView(this);
+soundHeader.setText("SOUND PROGRAM");
+soundHeader.setTextColor(Color.parseColor("#8B949E"));
+soundHeader.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+soundHeader.setTypeface(Typeface.DEFAULT_BOLD);
+soundHeader.setPadding(0, 0, 0, dp(8));
+soundCard.addView(soundHeader);
+LinearLayout soundRow = new LinearLayout(this);
+soundRow.setOrientation(LinearLayout.HORIZONTAL);
+soundRow.setGravity(Gravity.CENTER_VERTICAL);
+Button prevSoundBtn = makeSquareNavButton("‹");
+prevSoundBtn.setOnClickListener(v -> cycleSoundProgram(-1));
+LinearLayout soundCenter = new LinearLayout(this);
+soundCenter.setOrientation(LinearLayout.VERTICAL);
+soundCenter.setGravity(Gravity.CENTER);
+soundCenter.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+soundProgramText = new TextView(this);
+soundProgramText.setText("Sci-Fi");
+soundProgramText.setTextColor(Color.WHITE);
+soundProgramText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+soundProgramText.setTypeface(Typeface.DEFAULT_BOLD);
+soundProgramText.setGravity(Gravity.CENTER);
+TextView soundSub = new TextView(this);
+soundSub.setText("DSP Sound Mode");
+soundSub.setTextColor(Color.parseColor("#8B949E"));
+soundSub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+soundSub.setGravity(Gravity.CENTER);
+soundCenter.addView(soundProgramText);
+soundCenter.addView(soundSub);
+Button nextSoundBtn = makeSquareNavButton("›");
+nextSoundBtn.setOnClickListener(v -> cycleSoundProgram(1));
+soundRow.addView(prevSoundBtn);
+soundRow.addView(soundCenter);
+soundRow.addView(nextSoundBtn);
+soundCard.addView(soundRow);
+remoteContainer.addView(soundCard);
+remoteScrollView.addView(remoteContainer);
+contentFrame.addView(remoteScrollView);
+// --- B. WEB SETUP VIEW ---
+webView = new WebView(this);
+webView.setVisibility(View.GONE);
+WebSettings settings = webView.getSettings();
+settings.setJavaScriptEnabled(true);
+settings.setDomStorageEnabled(true);
+settings.setLoadWithOverviewMode(true);
+settings.setUseWideViewPort(true);
+settings.setBuiltInZoomControls(true);
+settings.setDisplayZoomControls(false);
+webView.setWebViewClient(new WebViewClient());
+webView.loadUrl(SETUP_URL);
+contentFrame.addView(webView);
+root.addView(contentFrame);
+// 3. Bottom Tab Bar
+LinearLayout bottomBar = new LinearLayout(this);
+bottomBar.setOrientation(LinearLayout.HORIZONTAL);
+bottomBar.setBackgroundColor(Color.parseColor("#131820"));
+bottomBar.setPadding(0, dp(10), 0, dp(10));
+tabRemoteBtn = new TextView(this);
+tabRemoteBtn.setText("🎛  REMOTE");
+tabRemoteBtn.setGravity(Gravity.CENTER);
+tabRemoteBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+tabRemoteBtn.setTypeface(Typeface.DEFAULT_BOLD);
+tabRemoteBtn.setLayoutParams(new LinearLayout.LayoutParams(0, dp(36), 1f));
+tabRemoteBtn.setOnClickListener(v -> switchTab(true));
+tabSetupBtn = new TextView(this);
+tabSetupBtn.setText("⚙  WEB SETUP");
+tabSetupBtn.setGravity(Gravity.CENTER);
+tabSetupBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+tabSetupBtn.setTypeface(Typeface.DEFAULT_BOLD);
+tabSetupBtn.setLayoutParams(new LinearLayout.LayoutParams(0, dp(36), 1f));
+tabSetupBtn.setOnClickListener(v -> switchTab(false));
+bottomBar.addView(tabRemoteBtn);
+bottomBar.addView(tabSetupBtn);
+root.addView(bottomBar);
+setContentView(root);
+switchTab(true);
+fetchReceiverStatus();
+}
+private void switchTab(boolean showRemote) {
+if (showRemote) {
+remoteScrollView.setVisibility(View.VISIBLE);
+webView.setVisibility(View.GONE);
+tabRemoteBtn.setTextColor(Color.parseColor("#26C6DA"));
+tabSetupBtn.setTextColor(Color.parseColor("#8B949E"));
+fetchReceiverStatus();
+} else {
+remoteScrollView.setVisibility(View.GONE);
+webView.setVisibility(View.VISIBLE);
+tabRemoteBtn.setTextColor(Color.parseColor("#8B949E"));
+tabSetupBtn.setTextColor(Color.parseColor("#26C6DA"));
+}
+}
+private void cycleSoundProgram(int delta) {
+soundProgramIndex = (soundProgramIndex + delta + soundProgramCodes.length) % soundProgramCodes.length;
+String code = soundProgramCodes[soundProgramIndex];
+String label = soundProgramLabels[soundProgramIndex];
+soundProgramText.setText(label);
+sendApiCommand("setSoundProgram?program=" + code);
+}
+private void sendApiCommand(String endpoint) {
+executor.execute(() -> {
+try {
+URL url = new URL(API_BASE + endpoint);
+HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+conn.setConnectTimeout(2500);
+conn.setReadTimeout(2500);
+conn.setRequestMethod("GET");
+int code = conn.getResponseCode();
+conn.disconnect();
+if (code == 200) {
+Thread.sleep(150);
+fetchReceiverStatus();
+} else {
+showToast("명령 응답 오류 (" + code + ")");
+}
+} catch (Exception e) {
+showToast("RX-V6A 연결 실패 (Wi-Fi 및 IP 확인)");
+}
+});
+}
+private void fetchReceiverStatus() {
+executor.execute(() -> {
+try {
+URL url = new URL(API_BASE + "getStatus");
+HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+conn.setConnectTimeout(2500);
+conn.setReadTimeout(2500);
+conn.setRequestMethod("GET");
+BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+StringBuilder sb = new StringBuilder();
+String line;
+while ((line = reader.readLine()) != null) {
+sb.append(line);
+}
+reader.close();
+conn.disconnect();
+JSONObject json = new JSONObject(sb.toString());
+final String power = json.optString("power", "standby");
+final int vol = json.optInt("volume", 91);
+final int maxVol = json.optInt("max_volume", 161);
+final boolean mute = json.optBoolean("mute", false);
+final String input = json.optString("input", "hdmi1");
+final String program = json.optString("sound_program", "sci-fi");
+mainHandler.post(() -> {
+isPowerOn = "on".equalsIgnoreCase(power);
+currentVolume = vol;
+maxVolume = maxVol > 0 ? maxVol : 161;
+isMuted = mute;
+currentInput = input.toLowerCase(Locale.US);
+statusText.setText("MAIN ZONE • CONNECTED");
+statusText.setTextColor(Color.parseColor("#26C6DA"));
 if (isPowerOn) {
 powerStateBadge.setText("ON");
 powerStateBadge.setBackground(makeRoundDrawable("#00838F", "#26C6DA", dp(20), dp(1)));
@@ -609,6 +579,4 @@ canvas.drawArc(arcBounds, 135f, 270f, false, trackPaint);
 canvas.drawArc(arcBounds, 135f, 270f * progress, false, progressPaint);
 }
 }
-}    
-
-        
+}
