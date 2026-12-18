@@ -1,0 +1,15 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.yamaharemote'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.yamaharemote"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
