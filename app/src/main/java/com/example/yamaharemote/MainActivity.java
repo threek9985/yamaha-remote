@@ -609,5 +609,6 @@ canvas.drawArc(arcBounds, 135f, 270f, false, trackPaint);
 canvas.drawArc(arcBounds, 135f, 270f * progress, false, progressPaint);
 }
 }
+}    
 
         
