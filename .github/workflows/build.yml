@@ -28,7 +28,7 @@ jobs:
         run: |
           python3 -c '
           import os
-          ns = "http://schemas." + "https://android.com"
+          ns = "http://schemas." + "android.com" + "/apk/res/android"
           os.makedirs("app/src/main/res/drawable", exist_ok=True)
           icon_xml = f"""<?xml version="1.0" encoding="utf-8"?>
           <vector xmlns:android="{ns}"
