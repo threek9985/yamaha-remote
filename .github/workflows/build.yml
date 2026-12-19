@@ -26,7 +26,7 @@ jobs:
 
       - name: Create Purple Yamaha Tuning Fork & RX-V6A Icon
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           import os
           ns = "http://schemas." + "android.com" + "/apk/res/android"
           aapt_ns = "http://schemas." + "android.com" + "/aapt"
@@ -40,7 +40,6 @@ jobs:
               android:viewportWidth="108"
               android:viewportHeight="108">
 
-              <!-- Yamaha Signature Deep Purple Radial/Linear Background -->
               <path android:pathData="M0,0h108v108h-108z">
                   <aapt:attr name="android:fillColor">
                       <gradient
@@ -54,7 +53,6 @@ jobs:
                   </aapt:attr>
               </path>
 
-              <!-- Subtle Top Center Purple Glow -->
               <path android:pathData="M54,32m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0">
                   <aapt:attr name="android:fillColor">
                       <gradient
@@ -67,7 +65,6 @@ jobs:
                   </aapt:attr>
               </path>
 
-              <!-- Top Tuning Fork Circular Emblem Outer Ring -->
               <path
                   android:strokeColor="#280A27"
                   android:strokeWidth="2.8"
@@ -90,7 +87,6 @@ jobs:
                   </aapt:attr>
               </path>
 
-              <!-- Three Intersecting Tuning Forks inside Circle -->
               <path
                   android:strokeColor="#F1F5F9"
                   android:strokeWidth="1.25"
@@ -102,7 +98,6 @@ jobs:
                       M45.2,32.1 L43.4,33.4 L44.3,31.3 M45.2,32.1 L61.5,22.7 M46.1,33.6 L62.4,24.2
                       M62.8,32.1 L64.6,33.4 L63.7,31.3 M62.8,32.1 L46.5,22.7 M61.9,33.6 L45.6,24.2" />
 
-              <!-- YAMAHA Bold Metallic Chrome Lettering (Center) -->
               <path
                   android:strokeColor="#230822"
                   android:strokeWidth="0.9"
@@ -128,7 +123,6 @@ jobs:
                   </aapt:attr>
               </path>
 
-              <!-- RX-V6A Metallic Silver-Cyan Lettering (Below YAMAHA) -->
               <path
                   android:strokeColor="#230822"
                   android:strokeWidth="0.8"
@@ -153,7 +147,6 @@ jobs:
                   </aapt:attr>
               </path>
 
-              <!-- Bottom Sound Waveform & Horizontal Silver/Cyan Wing Lines -->
               <path
                   android:fillColor="#94A3B8"
                   android:pathData="M16,86.5 L46,86.0 L46,87.0 Z M92,86.5 L62,86.0 L62,87.0 Z" />
@@ -188,3 +181,25 @@ jobs:
                       android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          """
+          with open("app/src/main/AndroidManifest.xml", "w") as f:
+              f.write(manifest_xml)
+          EOF
+
+      - name: Accept Android SDK Licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+
+      - name: Build Debug APK
+        run: gradle assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+        name: Yamaha-RX-V6A-debug-apk
+        path: app/build/outputs/apk/debug/app-debug.apk
+
