@@ -17,7 +17,7 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-       - name: Create Amp Display Icon & AndroidManifest.xml
+      - name: Create Amp Display Icon & AndroidManifest.xml
         run: |
           mkdir -p app/src/main/res/drawable
           cat << 'EOF' > app/src/main/res/drawable/ic_launcher.xml
