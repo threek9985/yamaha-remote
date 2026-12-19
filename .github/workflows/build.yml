@@ -24,7 +24,7 @@ jobs:
         with:
           gradle-version: '8.4'
 
-      - name: Create RX-V6A 3D Style Vector Icon & AndroidManifest.xml
+      - name: Create Clean White Studio RX-V6A Icon & AndroidManifest.xml
         run: |
           python3 -c '
           import os
@@ -40,137 +40,116 @@ jobs:
               android:viewportWidth="108"
               android:viewportHeight="108">
 
-              <!-- Dark Metallic Base Background -->
+              <!-- Clean White to Soft Light Gray Studio Background -->
               <path android:pathData="M0,0h108v108h-108z">
                   <aapt:attr name="android:fillColor">
                       <gradient
                           android:startX="54" android:startY="0"
                           android:endX="54" android:endY="108"
                           android:type="linear">
-                          <item android:offset="0.0" android:color="#1E2530" />
-                          <item android:offset="0.5" android:color="#0E1218" />
-                          <item android:offset="1.0" android:color="#1A202A" />
+                          <item android:offset="0.0" android:color="#FFFFFF" />
+                          <item android:offset="0.65" android:color="#F5F7FA" />
+                          <item android:offset="1.0" android:color="#E2E7EE" />
                       </gradient>
                   </aapt:attr>
               </path>
 
-              <!-- Ambient Cyan Radial Glow Behind Receiver -->
-              <path android:pathData="M54,54m-44,0a44,44 0,1 1,88 0a44,44 0,1 1,-88 0">
-                  <aapt:attr name="android:fillColor">
-                      <gradient
-                          android:centerX="54" android:centerY="52"
-                          android:gradientRadius="44"
-                          android:type="radial">
-                          <item android:offset="0.0" android:color="#4026C6DA" />
-                          <item android:offset="0.65" android:color="#1526C6DA" />
-                          <item android:offset="1.0" android:color="#000E1218" />
-                      </gradient>
-                  </aapt:attr>
-              </path>
-
-              <!-- Outer Rim & Top/Bottom Cyan Edge Highlights -->
+              <!-- Soft Floor Drop Shadow -->
               <path
-                  android:strokeColor="#2E3846"
-                  android:strokeWidth="1.5"
-                  android:fillColor="#00000000"
-                  android:pathData="M14,8h80a6,6 0 0,1 6,6v80a6,6 0 0,1 -6,6h-80a6,6 0 0,1 -6,-6v-80a6,6 0 0,1 6,-6z" />
-              <path
-                  android:strokeColor="#4DD0E1"
-                  android:strokeWidth="1.8"
-                  android:strokeLineCap="round"
-                  android:pathData="M34,8.5 L74,8.5 M34,99.5 L74,99.5" />
-
-              <!-- Concentric Sound Wave Arcs -->
-              <path
-                  android:strokeColor="#2826C6DA"
-                  android:strokeWidth="1.2"
-                  android:fillColor="#00000000"
-                  android:pathData="M24,36 A32,32 0 0,1 84,36 M24,72 A32,32 0 0,0 84,72" />
-
-              <!-- Left & Right Equalizer Sound Waves -->
-              <path
-                  android:strokeColor="#4DD0E1"
-                  android:strokeWidth="1.3"
-                  android:strokeLineCap="round"
-                  android:pathData="
-                      M5,52 L5,56 M8,49 L8,59 M11,45 L11,63 M14,50 L14,58
-                      M94,50 L94,58 M97,45 L97,63 M100,49 L100,59 M103,52 L103,56" />
+                  android:fillColor="#28101820"
+                  android:pathData="M11,76.5h86a2,2 0 0,1 0,3h-86a2,2 0 0,1 0,-3z" />
 
               <!-- Receiver Feet -->
-              <path android:fillColor="#080A0E" android:pathData="M22,74h8v3.5h-8z M78,74h8v3.5h-8z" />
+              <path android:fillColor="#14181F" android:pathData="M16,74.5h9v3.5h-9z M83,74.5h9v3.5h-9z" />
 
               <!-- Top Vented Chassis -->
-              <path android:fillColor="#1C2129" android:pathData="M19,35 L89,35 L92,40 L16,40 Z" />
+              <path android:fillColor="#262B33" android:pathData="M13,34 L95,34 L99,39.5 L9,39.5 Z" />
               <path
-                  android:strokeColor="#0C0F14"
+                  android:strokeColor="#14171C"
                   android:strokeWidth="1.1"
-                  android:pathData="M23,37 L85,37 M21,38.8 L87,38.8" />
+                  android:pathData="M18,36 L90,36 M15,38 L93,38" />
 
               <!-- Upper Glossy Black Front Panel -->
-              <path android:fillColor="#0B0E13" android:pathData="M16,40h76v22h-76z" />
-              <path android:strokeColor="#3A4454" android:strokeWidth="0.8" android:pathData="M16,40.4 L92,40.4" />
+              <path android:pathData="M9,39.5h90v23.5h-90z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient
+                          android:startX="9" android:startY="39.5"
+                          android:endX="99" android:endY="63"
+                          android:type="linear">
+                          <item android:offset="0.0" android:color="#181C22" />
+                          <item android:offset="0.45" android:color="#0A0C10" />
+                          <item android:offset="1.0" android:color="#05070A" />
+                      </gradient>
+                  </aapt:attr>
+              </path>
+              <path android:strokeColor="#454E5E" android:strokeWidth="0.7" android:pathData="M9,39.8 L99,39.8" />
 
               <!-- Lower Matte Black Front Panel -->
-              <path android:fillColor="#161B23" android:pathData="M16,62h76v12h-76z" />
-              <path android:strokeColor="#2A3240" android:strokeWidth="0.7" android:pathData="M16,62.3 L92,62.3" />
+              <path android:fillColor="#1A1E26" android:pathData="M9,63h90v11.5h-90z" />
+              <path android:strokeColor="#323A47" android:strokeWidth="0.7" android:pathData="M9,63.2 L99,63.2" />
 
               <!-- Yamaha Top-Left Small Logo Mark -->
-              <path android:fillColor="#B0BEC5" android:pathData="M21,43.5 A1.3,1.3 0 1,1 20.99,43.5 Z M23.5,43h6v1h-6z" />
+              <path android:fillColor="#CFD8DC" android:pathData="M15,43 A1.3,1.3 0 1,1 14.99,43 Z M17.5,42.5h7v1h-7z" />
 
               <!-- Center Large Volume Dial (RX-V6A Signature) -->
               <path
-                  android:fillColor="#1E242E"
-                  android:strokeColor="#607D8B"
-                  android:strokeWidth="1.4"
-                  android:pathData="M54,43 A11.5,11.5 0 1,1 53.99,43 Z" />
+                  android:fillColor="#262C36"
+                  android:strokeColor="#78909C"
+                  android:strokeWidth="1.3"
+                  android:pathData="M54,42 A12.5,12.5 0 1,1 53.99,42 Z" />
               <path
-                  android:fillColor="#11151C"
+                  android:fillColor="#12161D"
                   android:strokeColor="#26C6DA"
-                  android:strokeWidth="0.8"
-                  android:pathData="M54,45.2 A9.3,9.3 0 1,1 53.99,45.2 Z" />
-              <!-- Dial Specular Highlight -->
+                  android:strokeWidth="0.7"
+                  android:pathData="M54,44.2 A10.3,10.3 0 1,1 53.99,44.2 Z" />
+              <!-- Dial Specular Highlight & Cyan Indicator Dot -->
               <path
-                  android:strokeColor="#90CAF9"
-                  android:strokeWidth="1.1"
+                  android:strokeColor="#B0BEC5"
+                  android:strokeWidth="1.0"
                   android:strokeLineCap="round"
-                  android:pathData="M48,47 A8.5,8.5 0 0,1 60,47" />
+                  android:pathData="M47.5,46.5 A9,9 0 0,1 60.5,46.5" />
+              <path android:fillColor="#4DD0E1" android:pathData="M45.8,56.5 A1.0,1.0 0 1,1 45.79,56.5 Z" />
 
-              <!-- Right VFD Display Window -->
+              <!-- Crisp Cyan Text: RX-V6A on Right Display -->
               <path
-                  android:fillColor="#06090D"
-                  android:strokeColor="#263238"
-                  android:strokeWidth="0.8"
-                  android:pathData="M67.5,48.5h13.5v7.5h-13.5z" />
-
-              <!-- Crisp Cyan Text: RX-V6A inside Display -->
-              <path
-                  android:strokeColor="#26C6DA"
-                  android:strokeWidth="0.85"
+                  android:strokeColor="#4DD0E1"
+                  android:strokeWidth="0.95"
                   android:strokeLineCap="round"
                   android:strokeLineJoin="round"
                   android:fillColor="#00000000"
                   android:pathData="
-                      M69.2,53.8 L69.2,50.8 L70.4,50.8 Q71.0,50.8 71.0,51.5 Q71.0,52.2 70.4,52.2 L69.2,52.2 M70.2,52.2 L71.1,53.8
-                      M72.1,50.8 L73.7,53.8 M73.7,50.8 L72.1,53.8
-                      M74.6,52.3 L75.6,52.3
-                      M76.4,50.8 L77.3,53.8 L78.2,50.8
-                      M80.1,51.2 Q79.7,50.8 79.2,50.8 Q78.7,50.8 78.7,52.3 Q78.7,53.8 79.5,53.8 Q80.2,53.8 80.2,52.9 Q80.2,52.2 79.5,52.2 Q78.9,52.2 78.7,52.7" />
+                      M69.0,53.2 L69.0,49.8 L70.3,49.8 Q71.0,49.8 71.0,50.6 Q71.0,51.4 70.3,51.4 L69.0,51.4 M70.1,51.4 L71.1,53.2
+                      M72.2,49.8 L74.0,53.2 M74.0,49.8 L72.2,53.2
+                      M75.0,51.5 L76.2,51.5
+                      M77.1,49.8 L78.1,53.2 L79.1,49.8
+                      M81.3,50.2 Q80.8,49.8 80.2,49.8 Q79.6,49.8 79.6,51.5 Q79.6,53.2 80.5,53.2 Q81.4,53.2 81.4,52.2 Q81.4,51.4 80.5,51.4 Q79.8,51.4 79.6,52.0" />
+
+              <!-- Sub-line Cyan Indicator Bar (HDMI 1 / Dolby Atmos) -->
+              <path
+                  android:strokeColor="#80DEEA"
+                  android:strokeWidth="0.8"
+                  android:strokeLineCap="round"
+                  android:pathData="M69.0,55.8 L83.5,55.8" />
 
               <!-- Right Select/Enter Knob -->
               <path
-                  android:fillColor="#1E242E"
-                  android:strokeColor="#546E7A"
+                  android:fillColor="#222832"
+                  android:strokeColor="#607D8B"
                   android:strokeWidth="1.0"
-                  android:pathData="M86,49 A3.5,3.5 0 1,1 85.99,49 Z" />
+                  android:pathData="M91,48.5 A3.8,3.8 0 1,1 90.99,48.5 Z" />
 
-              <!-- Bottom Panel Ports (Power, USB, Phones Jack) -->
+              <!-- Bottom Panel Ports (Power + LED, USB, YPAO, Phones Jack) -->
+              <path android:fillColor="#4DD0E1" android:pathData="M17.5,64.8 A0.7,0.7 0 1,1 17.49,64.8 Z" />
               <path
-                  android:fillColor="#0D1015"
-                  android:strokeColor="#4DD0E1"
+                  android:fillColor="#0E1117"
+                  android:strokeColor="#78909C"
                   android:strokeWidth="0.8"
-                  android:pathData="M23,66 A1.8,1.8 0 1,1 22.99,66 Z" />
-              <path android:fillColor="#080A0E" android:strokeColor="#455A64" android:strokeWidth="0.6" android:pathData="M28,66.8h3.5v2h-3.5z" />
-              <path android:fillColor="#080A0E" android:strokeColor="#78909C" android:strokeWidth="0.8" android:pathData="M36,66.4 A1.4,1.4 0 1,1 35.99,66.4 Z" />
+                  android:pathData="M17.5,67 A1.8,1.8 0 1,1 17.49,67 Z" />
+              <path android:fillColor="#080A0E" android:strokeColor="#546E7A" android:strokeWidth="0.6" android:pathData="M23,67.8h4v2.1h-4z" />
+              <path android:fillColor="#080A0E" android:strokeColor="#546E7A" android:strokeWidth="0.6" android:pathData="M30,68.2 A1.0,1.0 0 1,1 29.99,68.2 Z" />
+              <path android:fillColor="#080A0E" android:strokeColor="#B0BEC5" android:strokeWidth="0.8" android:pathData="M35,67.5 A1.5,1.5 0 1,1 34.99,67.5 Z" />
+              <!-- Bottom Right Small Model Badge -->
+              <path android:fillColor="#90A4AE" android:pathData="M86,68.5h6v0.9h-6z" />
           </vector>
           """
           with open("app/src/main/res/drawable/ic_launcher.xml", "w") as f:
