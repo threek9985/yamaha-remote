@@ -19,11 +19,75 @@ jobs:
 
       - name: Create Amp Display Icon & Valid AndroidManifest.xml
         run: |
-          mkdir -p app/src/main/res/drawable
-          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHZlY3RvciB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiCiAgICBhbmRyb2lkOndpZHRoPSIxMDhkcCIKICAgIGFuZHJvaWQ6aGVpZ2h0PSIxMDhkcCIKICAgIGFuZHJvaWQ6dmlld3BvcnRXaWR0aD0iMTA4IgogICAgYW5kcm9pZDp2aWV3cG9ydEhlaWdodD0iMTA4Ij4KICAgIDxwYXRoCiAgICAgICAgYW5kcm9pZDpmaWxsQ29sb3I9IiMwRDEwMTUiCiAgICAgICAgYW5kcm9pZDpwYXRoRGF0YT0iTTAsMGgxMDh2MTA4aC0xMDh6IiAvPgogICAgPHBhdGgKICAgICAgICBhbmRyb2lkOmZpbGxDb2xvcj0iIzI2MkQzOCIKICAgICAgICBhbmRyb2lkOnBhdGhEYXRhPSJNMTQsMjBoODB2MmgtODB6IE0xNCw4Nmg4MHYyaC04MHoiIC8+CiAgICA8cGF0aAogICAgICAgIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMTQxQTIzIgogICAgICAgIGFuZHJvaWQ6c3Ryb2tlQ29sb3I9IiMyQzM4NEEiCiAgICAgICAgYW5kcm9pZDpzdHJva2VXaWR0aD0iMS4yIgogICAgICAgIGFuZHJvaWQ6cGF0aERhdGE9Ik0xNiwyNmg3NnYyMmgtNzZ6IiAvPgogICAgPHBhdGgKICAgICAgICBhbmRyb2lkOmZpbGxDb2xvcj0iI0ZGOTgwMCIKICAgICAgICBhbmRyb2lkOnBhdGhEYXRhPSJNMjMsMzcgQTIuMiwyLjIgMCAxLDEgMjIuOTksMzcgWiIgLz4KICAgIDxwYXRoCiAgICAgICAgYW5kcm9pZDpzdHJva2VDb2xvcj0iIzI2QzZEQSIKICAgICAgICBhbmRyb2lkOnN0cm9rZVdpZHRoPSIyLjEiCiAgICAgICAgYW5kcm9pZDpzdHJva2VMaW5lQ2FwPSJyb3VuZCIKICAgICAgICBhbmRyb2lkOnN0cm9rZUxpbmVKb2luPSJyb3VuZCIKICAgICAgICBhbmRyb2lkOmZpbGxDb2xvcj0iIzAwMDAwMDAwIgogICAgICAgIGFuZHJvaWQ6cGF0aERhdGE9Ik0zMSw0MiBMMzEsMzIgTDM1LDMyIFEzNywzMiAzNywzNC41IFEzNywzNyAzNSwzNyBMMzEsMzcgTTM0LjUsMzcgTDM3LjUsNDIgTTQxLDMyIEw0Nyw0MiBNNDcsMzIgTDQxLDQyIE01MC41LDM3IEw1NC41LDM3IE01OCwzMiBMNjEuNSw0MiBMNjUsMzIgTTczLjUsMzMuNSBRNzIsMzIgNzAsMzIgUTY4LDMyIDY4LDM3IFE2OCw0MiA3MSw0MiBRNzQsNDIgNzQsMzkgUTc0LDM2LjUgNzEsMzYuNSBRNjguNSwzNi41IDY4LDM4LjUgTTc3LjUsNDIgTDgxLDMyIEw4NC41LDQyIE03OC41LDM5IEw4My41LDM5IiAvPgogICAgPHBhdGgKICAgICAgICBhbmRyb2lkOnN0cm9rZUNvbG9yPSIjMjZDNkRBIgogICAgICAgIGFuZHJvaWQ6c3Ryb2tlV2lkdGg9IjIuNSIKICAgICAgICBhbmRyb2lkOmZpbGxDb2xvcj0iIzE2MUIyMiIKICAgICAgICBhbmRyb2lkOnBhdGhEYXRhPSJNNTQsNTMgQTE0LDE0IDAgMSwxIDUzLjk5LDUzIFoiIC8+CiAgICA8cGF0aAogICAgICAgIGFuZHJvaWQ6c3Ryb2tlQ29sb3I9IiMzODQxNEUiCiAgICAgICAgYW5kcm9pZDpzdHJva2VXaWR0aD0iMS4yIgogICAgICAgIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMUIyMTJBIgogICAgICAgIGFuZHJvaWQ6cGF0aERhdGE9Ik01NCw1Ni41IEExMC41LDEwLjUgMCAxLDEgNTMuOTksNTYuNSBaIiAvPgogICAgPHBhdGgKICAgICAgICBhbmRyb2lkOnN0cm9rZUNvbG9yPSIjRkY5ODAwIgogICAgICAgIGFuZHJvaWQ6c3Ryb2tlV2lkdGg9IjIiCiAgICAgICAgYW5kcm9pZDpzdHJva2VMaW5lQ2FwPSJyb3VuZCIKICAgICAgICBhbmRyb2lkOnBhdGhEYXRhPSJNNTguNSw2MC41IEw2MS41LDU3LjUiIC8+CjwvdmVjdG9yPgo=" | base64 -d > app/src/main/res/drawable/ic_launcher.xml
+       mkdir -p app/src/main/res/drawable
+        cat << 'EOF' > app/src/main/res/drawable/ic_launcher.xml
+        <?xml version="1.0" encoding="utf-8"?>
+        <vector xmlns:android="http://android.com"
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+            <path
+                android:fillColor="#0D1015"
+                android:pathData="M0,0h108v108h-108z" />
+            <path
+                android:fillColor="#262D38"
+                android:pathData="M14,20h80v2h-80z M14,86h80v2h-80z" />
+            <path
+                android:fillColor="#141A23"
+                android:strokeColor="#2C384A"
+                android:strokeWidth="1.2"
+                android:pathData="M16,26h76v22h-76z" />
+            <path
+                android:fillColor="#FF9800"
+                android:pathData="M23,37 A2.2,2.2 0 1,1 22.99,37 Z" />
+            <path
+                android:strokeColor="#26C6DA"
+                android:strokeWidth="2.1"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:fillColor="#00000000"
+                android:pathData="M31,42 L31,32 L35,32 Q37,32 37,34.5 Q37,37 35,37 L31,37 M34.5,37 L37.5,42 M41,32 L47,42 M47,32 L41,42 M50.5,37 L54.5,37 M58,32 L61.5,42 L65,32 M73.5,33.5 Q72,32 70,32 Q68,32 68,37 Q68,42 71,42 Q74,42 74,39 Q74,36.5 71,36.5 Q68.5,36.5 68,38.5 M77.5,42 L81,32 L84.5,42 M78.5,39 L83.5,39" />
+            <path
+                android:strokeColor="#26C6DA"
+                android:strokeWidth="2.5"
+                android:fillColor="#161B22"
+                android:pathData="M54,53 A14,14 0 1,1 53.99,53 Z" />
+            <path
+                android:strokeColor="#38414E"
+                android:strokeWidth="1.2"
+                android:fillColor="#1B212A"
+                android:pathData="M54,56.5 A10.5,10.5 0 1,1 53.99,56.5 Z" />
+            <path
+                android:strokeColor="#FF9800"
+                android:strokeWidth="2"
+                android:strokeLineCap="round"
+                android:pathData="M58.5,60.5 L61.5,57.5" />
+        </vector>
+        EOF
 
-          mkdir -p app/src/main
-          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLklOVEVSTkVUIiAvPgogICAgPGFwcGxpY2F0aW9uCiAgICAgICAgYW5kcm9pZDpsYWJlbD0iWWFtYWhhIFJYLVY2QSIKICAgICAgICBhbmRyb2lkOmljb249IkBkcmF3YWJsZS9pY19sYXVuY2hlciIKICAgICAgICBhbmRyb2lkOnJvdW5kSWNvbj0iQGRyYXdhYmxlL2ljX2xhdW5jaGVyIgogICAgICAgIGFuZHJvaWQ6dXNlc0NsZWFydGV4dFRyYWZmaWM9InRydWUiCiAgICAgICAgYW5kcm9pZDp0aGVtZT0iQGFuZHJvaWQ6c3R5WxlL1RoZW1lLk5vVGl0bGVCYXIiPgogICAgICAgIDxhY3Rpdml0eQogICAgICAgICAgICBhbmRyb2lkOm5hbWU9Ii5NYWluQWN0aXZpdHkiCiAgICAgICAgICAgIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUiPgogICAgICAgICAgICA8aW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5hY3Rpb24uTUFJTiIgLz4KICAgICAgICAgICAgICAgIDxjYXRlZ29yeSBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmNhdGVnb3J5LkxBVU5DSEVSIiAvPgogICAgICAgICAgICA8L2ludGVudC1maWx0ZXI+CiAgICAgICAgPC9hY3Rpdml0eT4KICAgIDwvYXBwbGljYXRpb24+CjwvbWFuaWZlc3Q+Cg==" | base64 -d > app/src/main/AndroidManifest.xml
+        mkdir -p app/src/main
+        cat << 'EOF' > app/src/main/AndroidManifest.xml
+        <?xml version="1.0" encoding="utf-8"?>
+        <manifest xmlns:android="http://android.com">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <application
+                android:label="Yamaha RX-V6A"
+                android:icon="@drawable/ic_launcher"
+                android:roundIcon="@drawable/ic_launcher"
+                android:usesCleartextTraffic="true"
+                android:theme="@android:style/Theme.NoTitleBar">
+                <activity
+                    android:name=".MainActivity"
+                    android:exported="true">
+                    <intent-filter>
+                        <action android:name="android.intent.action.MAIN" />
+                        <category android:name="android.intent.category.LAUNCHER" />
+                    </intent-filter>
+                </activity>
+            </application>
+        </manifest>
+        EOF
 
       - name: Accept Android SDK Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
