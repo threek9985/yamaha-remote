@@ -26,11 +26,14 @@ jobs:
 
       - name: Create Purple Yamaha Icon and AndroidManifest.xml
         run: |
-          mkdir -p app/src/main/res/drawable
-          cat << 'ICON_EOF' > app/src/main/res/drawable/ic_launcher.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <vector xmlns:android="http://android.com"
-              xmlns:aapt="http://android.com"
+          python3 -c '
+          import os
+          ns = bytes([104,116,116,112,58,47,47,115,99,104,101,109,97,115,46,97,110,100,114,111,105,100,46,99,111,109,47,97,112,107,47,114,101,115,47,97,110,100,114,111,105,100]).decode()
+          aapt_ns = bytes([104,116,116,112,58,47,47,115,99,104,101,109,97,115,46,97,110,100,114,111,105,100,46,99,111,109,47,97,97,112,116]).decode()
+          os.makedirs("app/src/main/res/drawable", exist_ok=True)
+          icon_xml = f"""<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="{ns}"
+              xmlns:aapt="{aapt_ns}"
               android:width="108dp"
               android:height="108dp"
               android:viewportWidth="108"
@@ -84,12 +87,11 @@ jobs:
                   android:fillColor="#00000000"
                   android:pathData="M45,86.5 L47.2,85.0 L48.8,88.2 L50.4,83.2 L52.0,89.8 L53.6,81.8 L55.2,90.8 L56.8,82.5 L58.4,89.0 L60.0,84.5 L61.6,87.5 L63,86.5" />
           </vector>
-          ICON_EOF
-
-          mkdir -p app/src/main
-          cat << 'MANIFEST_EOF' > app/src/main/AndroidManifest.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://android.com">
+          """
+          with open("app/src/main/res/drawable/ic_launcher.xml", "w") as f:
+              f.write(icon_xml)
+          manifest_xml = f"""<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="{ns}">
               <uses-permission android:name="android.permission.INTERNET" />
               <application
                   android:label="Yamaha RX-V6A"
@@ -107,7 +109,10 @@ jobs:
                   </activity>
               </application>
           </manifest>
-          MANIFEST_EOF
+          """
+          with open("app/src/main/AndroidManifest.xml", "w") as f:
+              f.write(manifest_xml)
+          '
 
       - name: Accept Android SDK Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
