@@ -24,22 +24,17 @@ jobs:
         with:
           gradle-version: '8.4'
 
-      - name: Create Purple Yamaha Tuning Fork & RX-V6A Icon
+      - name: Create Purple Yamaha Icon and AndroidManifest.xml
         run: |
-          python3 - << 'EOF'
-          import os
-          ns = "http://schemas." + "android.com" + "/apk/res/android"
-          aapt_ns = "http://schemas." + "android.com" + "/aapt"
-          os.makedirs("app/src/main/res/drawable", exist_ok=True)
-
-          icon_xml = f"""<?xml version="1.0" encoding="utf-8"?>
-          <vector xmlns:android="{ns}"
-              xmlns:aapt="{aapt_ns}"
+          mkdir -p app/src/main/res/drawable
+          cat << 'ICON_EOF' > app/src/main/res/drawable/ic_launcher.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://android.com"
+              xmlns:aapt="http://android.com"
               android:width="108dp"
               android:height="108dp"
               android:viewportWidth="108"
               android:viewportHeight="108">
-
               <path android:pathData="M0,0h108v108h-108z">
                   <aapt:attr name="android:fillColor">
                       <gradient
@@ -52,109 +47,35 @@ jobs:
                       </gradient>
                   </aapt:attr>
               </path>
-
-              <path android:pathData="M54,32m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0">
-                  <aapt:attr name="android:fillColor">
-                      <gradient
-                          android:centerX="54" android:centerY="32"
-                          android:gradientRadius="36"
-                          android:type="radial">
-                          <item android:offset="0.0" android:color="#35BA68C8" />
-                          <item android:offset="1.0" android:color="#004E1B4C" />
-                      </gradient>
-                  </aapt:attr>
-              </path>
-
               <path
-                  android:strokeColor="#280A27"
-                  android:strokeWidth="2.8"
-                  android:fillColor="#00000000"
-                  android:pathData="M54,16.5 A11.5,11.5 0 1,1 53.99,16.5 Z" />
-              <path
+                  android:strokeColor="#F1F5F9"
                   android:strokeWidth="2.0"
                   android:fillColor="#00000000"
-                  android:pathData="M54,16.5 A11.5,11.5 0 1,1 53.99,16.5 Z">
-                  <aapt:attr name="android:strokeColor">
-                      <gradient
-                          android:startX="44" android:startY="16"
-                          android:endX="64" android:endY="40"
-                          android:type="linear">
-                          <item android:offset="0.0" android:color="#FFFFFF" />
-                          <item android:offset="0.45" android:color="#CBD5E1" />
-                          <item android:offset="0.7" android:color="#64748B" />
-                          <item android:offset="1.0" android:color="#E2E8F0" />
-                      </gradient>
-                  </aapt:attr>
-              </path>
-
+                  android:pathData="M54,16.5 A11.5,11.5 0 1,1 53.99,16.5 Z" />
               <path
                   android:strokeColor="#F1F5F9"
                   android:strokeWidth="1.25"
                   android:strokeLineCap="round"
                   android:strokeLineJoin="round"
                   android:fillColor="#00000000"
-                  android:pathData="
-                      M53.1,18.2 L54.0,16.5 L54.9,18.2 M53.1,18.2 L53.1,36.8 M54.9,18.2 L54.9,36.8
-                      M45.2,32.1 L43.4,33.4 L44.3,31.3 M45.2,32.1 L61.5,22.7 M46.1,33.6 L62.4,24.2
-                      M62.8,32.1 L64.6,33.4 L63.7,31.3 M62.8,32.1 L46.5,22.7 M61.9,33.6 L45.6,24.2" />
-
+                  android:pathData="M53.1,18.2 L54.0,16.5 L54.9,18.2 M53.1,18.2 L53.1,36.8 M54.9,18.2 L54.9,36.8 M45.2,32.1 L43.4,33.4 L44.3,31.3 M45.2,32.1 L61.5,22.7 M46.1,33.6 L62.4,24.2 M62.8,32.1 L64.6,33.4 L63.7,31.3 M62.8,32.1 L46.5,22.7 M61.9,33.6 L45.6,24.2" />
               <path
-                  android:strokeColor="#230822"
-                  android:strokeWidth="0.9"
-                  android:strokeLineJoin="round"
-                  android:pathData="
-                      M16.5,46 L20.4,46 L22.8,51.8 L25.2,46 L29.1,46 L24.6,55.0 L24.6,62 L21.0,62 L21.0,55.0 Z
-                      M33.2,46 L37.2,46 L41.9,62 L38.1,62 L37.2,58.6 L33.2,58.6 L32.3,62 L28.5,62 Z M35.2,50.4 L33.9,55.6 L36.5,55.6 Z
-                      M43.4,46 L47.6,46 L50.4,54.8 L53.2,46 L57.4,46 L57.4,62 L54.0,62 L54.0,51.6 L51.4,59.4 L49.4,59.4 L46.8,51.6 L46.8,62 L43.4,62 Z
-                      M63.8,46 L67.8,46 L72.5,62 L68.7,62 L67.8,58.6 L63.8,58.6 L62.9,62 L59.1,62 Z M65.8,50.4 L64.5,55.6 L67.1,55.6 Z
-                      M74.0,46 L77.6,46 L77.6,52.2 L82.6,52.2 L82.6,46 L86.2,46 L86.2,62 L82.6,62 L82.6,55.4 L77.6,55.4 L77.6,62 L74.0,62 Z
-                      M91.5,46 L95.5,46 L100.2,62 L96.4,62 L95.5,58.6 L91.5,58.6 L90.6,62 L86.8,62 Z M93.5,50.4 L92.2,55.6 L94.8,55.6 Z">
-                  <aapt:attr name="android:fillColor">
-                      <gradient
-                          android:startX="54" android:startY="46"
-                          android:endX="54" android:endY="62"
-                          android:type="linear">
-                          <item android:offset="0.0" android:color="#FFFFFF" />
-                          <item android:offset="0.38" android:color="#E2E8F0" />
-                          <item android:offset="0.54" android:color="#64748B" />
-                          <item android:offset="0.78" android:color="#F1F5F9" />
-                          <item android:offset="1.0" android:color="#94A3B8" />
-                      </gradient>
-                  </aapt:attr>
-              </path>
-
-              <path
+                  android:fillColor="#F1F5F9"
                   android:strokeColor="#230822"
                   android:strokeWidth="0.8"
                   android:strokeLineJoin="round"
-                  android:pathData="
-                      M21.0,67.5 L27.5,67.5 Q30.6,67.5 30.6,71.0 Q30.6,73.7 28.1,74.5 L31.0,79.5 L27.3,79.5 L24.8,75.0 L24.1,75.0 L24.1,79.5 L21.0,79.5 Z M24.1,70.0 L24.1,72.7 L26.7,72.7 Q27.7,72.7 27.7,71.3 Q27.7,70.0 26.7,70.0 Z
-                      M32.3,67.5 L35.9,67.5 L38.3,71.3 L40.7,67.5 L44.3,67.5 L40.3,73.3 L44.6,79.5 L40.9,79.5 L38.3,75.5 L35.7,79.5 L32.0,79.5 L36.3,73.3 Z
-                      M46.2,72.3 L51.5,72.3 L51.5,74.7 L46.2,74.7 Z
-                      M53.2,67.5 L56.7,67.5 L59.8,75.7 L62.9,67.5 L66.4,67.5 L61.4,79.5 L58.2,79.5 Z
-                      M73.3,67.5 Q75.7,67.5 76.7,69.3 L74.2,70.7 Q73.6,69.8 72.4,69.8 Q70.5,69.8 70.2,72.3 Q71.2,71.5 73.0,71.5 Q76.7,71.5 76.7,75.5 Q76.7,79.5 72.2,79.5 Q67.5,79.5 67.5,73.7 Q67.5,67.5 73.3,67.5 Z M72.2,73.8 Q70.5,73.8 70.5,75.5 Q70.5,77.2 72.2,77.2 Q73.8,77.2 73.8,75.5 Q73.8,73.8 72.2,73.8 Z
-                      M81.8,67.5 L85.3,67.5 L89.7,79.5 L86.3,79.5 L85.5,76.9 L81.6,76.9 L80.8,79.5 L77.4,79.5 Z M83.5,70.9 L82.3,74.6 L84.8,74.6 Z">
-                  <aapt:attr name="android:fillColor">
-                      <gradient
-                          android:startX="54" android:startY="67.5"
-                          android:endX="54" android:endY="79.5"
-                          android:type="linear">
-                          <item android:offset="0.0" android:color="#FFFFFF" />
-                          <item android:offset="0.48" android:color="#CBD5E1" />
-                          <item android:offset="0.62" android:color="#64748B" />
-                          <item android:offset="1.0" android:color="#E2E8F0" />
-                      </gradient>
-                  </aapt:attr>
-              </path>
-
+                  android:pathData="M16.5,46 L20.4,46 L22.8,51.8 L25.2,46 L29.1,46 L24.6,55.0 L24.6,62 L21.0,62 L21.0,55.0 Z M33.2,46 L37.2,46 L41.9,62 L38.1,62 L37.2,58.6 L33.2,58.6 L32.3,62 L28.5,62 Z M35.2,50.4 L33.9,55.6 L36.5,55.6 Z M43.4,46 L47.6,46 L50.4,54.8 L53.2,46 L57.4,46 L57.4,62 L54.0,62 L54.0,51.6 L51.4,59.4 L49.4,59.4 L46.8,51.6 L46.8,62 L43.4,62 Z M63.8,46 L67.8,46 L72.5,62 L68.7,62 L67.8,58.6 L63.8,58.6 L62.9,62 L59.1,62 Z M65.8,50.4 L64.5,55.6 L67.1,55.6 Z M74.0,46 L77.6,46 L77.6,52.2 L82.6,52.2 L82.6,46 L86.2,46 L86.2,62 L82.6,62 L82.6,55.4 L77.6,55.4 L77.6,62 L74.0,62 Z M91.5,46 L95.5,46 L100.2,62 L96.4,62 L95.5,58.6 L91.5,58.6 L90.6,62 L86.8,62 Z M93.5,50.4 L92.2,55.6 L94.8,55.6 Z" />
               <path
-                  android:fillColor="#94A3B8"
-                  android:pathData="M16,86.5 L46,86.0 L46,87.0 Z M92,86.5 L62,86.0 L62,87.0 Z" />
+                  android:fillColor="#CBD5E1"
+                  android:strokeColor="#230822"
+                  android:strokeWidth="0.7"
+                  android:strokeLineJoin="round"
+                  android:pathData="M21.0,67.5 L27.5,67.5 Q30.6,67.5 30.6,71.0 Q30.6,73.7 28.1,74.5 L31.0,79.5 L27.3,79.5 L24.8,75.0 L24.1,75.0 L24.1,79.5 L21.0,79.5 Z M24.1,70.0 L24.1,72.7 L26.7,72.7 Q27.7,72.7 27.7,71.3 Q27.7,70.0 26.7,70.0 Z M32.3,67.5 L35.9,67.5 L38.3,71.3 L40.7,67.5 L44.3,67.5 L40.3,73.3 L44.6,79.5 L40.9,79.5 L38.3,75.5 L35.7,79.5 L32.0,79.5 L36.3,73.3 Z M46.2,72.3 L51.5,72.3 L51.5,74.7 L46.2,74.7 Z M53.2,67.5 L56.7,67.5 L59.8,75.7 L62.9,67.5 L66.4,67.5 L61.4,79.5 L58.2,79.5 Z M73.3,67.5 Q75.7,67.5 76.7,69.3 L74.2,70.7 Q73.6,69.8 72.4,69.8 Q70.5,69.8 70.2,72.3 Q71.2,71.5 73.0,71.5 Q76.7,71.5 76.7,75.5 Q76.7,79.5 72.2,79.5 Q67.5,79.5 67.5,73.7 Q67.5,67.5 73.3,67.5 Z M72.2,73.8 Q70.5,73.8 70.5,75.5 Q70.5,77.2 72.2,77.2 Q73.8,77.2 73.8,75.5 Q73.8,73.8 72.2,73.8 Z M81.8,67.5 L85.3,67.5 L89.7,79.5 L86.3,79.5 L85.5,76.9 L81.6,76.9 L80.8,79.5 L77.4,79.5 Z M83.5,70.9 L82.3,74.6 L84.8,74.6 Z" />
               <path
                   android:strokeColor="#67E8F9"
-                  android:strokeWidth="0.6"
+                  android:strokeWidth="0.7"
                   android:strokeLineCap="round"
-                  android:pathData="M28,86.5 L45,86.5 M63,86.5 L80,86.5" />
+                  android:pathData="M24,86.5 L45,86.5 M63,86.5 L84,86.5" />
               <path
                   android:strokeColor="#E2E8F0"
                   android:strokeWidth="0.85"
@@ -163,12 +84,12 @@ jobs:
                   android:fillColor="#00000000"
                   android:pathData="M45,86.5 L47.2,85.0 L48.8,88.2 L50.4,83.2 L52.0,89.8 L53.6,81.8 L55.2,90.8 L56.8,82.5 L58.4,89.0 L60.0,84.5 L61.6,87.5 L63,86.5" />
           </vector>
-          """
-          with open("app/src/main/res/drawable/ic_launcher.xml", "w") as f:
-              f.write(icon_xml)
+          ICON_EOF
 
-          manifest_xml = f"""<?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="{ns}">
+          mkdir -p app/src/main
+          cat << 'MANIFEST_EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://android.com">
               <uses-permission android:name="android.permission.INTERNET" />
               <application
                   android:label="Yamaha RX-V6A"
@@ -186,10 +107,7 @@ jobs:
                   </activity>
               </application>
           </manifest>
-          """
-          with open("app/src/main/AndroidManifest.xml", "w") as f:
-              f.write(manifest_xml)
-          EOF
+          MANIFEST_EOF
 
       - name: Accept Android SDK Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
@@ -200,6 +118,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-        name: Yamaha-RX-V6A-debug-apk
-        path: app/build/outputs/apk/debug/app-debug.apk
-
+          name: Yamaha-RX-V6A-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
