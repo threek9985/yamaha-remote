@@ -24,26 +24,153 @@ jobs:
         with:
           gradle-version: '8.4'
 
-      - name: Create ic_launcher.xml and AndroidManifest.xml
+      - name: Create RX-V6A 3D Style Vector Icon & AndroidManifest.xml
         run: |
           python3 -c '
           import os
           ns = "http://schemas." + "android.com" + "/apk/res/android"
+          aapt_ns = "http://schemas." + "android.com" + "/aapt"
           os.makedirs("app/src/main/res/drawable", exist_ok=True)
+
           icon_xml = f"""<?xml version="1.0" encoding="utf-8"?>
           <vector xmlns:android="{ns}"
+              xmlns:aapt="{aapt_ns}"
               android:width="108dp"
               android:height="108dp"
               android:viewportWidth="108"
               android:viewportHeight="108">
-              <path android:fillColor="#0D1015" android:pathData="M0,0h108v108h-108z" />
-              <path android:fillColor="#262D38" android:pathData="M14,20h80v2h-80z M14,86h80v2h-80z" />
-              <path android:fillColor="#141A23" android:strokeColor="#2C384A" android:strokeWidth="1.2" android:pathData="M16,26h76v22h-76z" />
-              <path android:fillColor="#FF9800" android:pathData="M23,37 A2.2,2.2 0 1,1 22.99,37 Z" />
-              <path android:strokeColor="#26C6DA" android:strokeWidth="2.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M31,42 L31,32 L35,32 Q37,32 37,34.5 Q37,37 35,37 L31,37 M34.5,37 L37.5,42 M41,32 L47,42 M47,32 L41,42 M50.5,37 L54.5,37 M58,32 L61.5,42 L65,32 M73.5,33.5 Q72,32 70,32 Q68,32 68,37 Q68,42 71,42 Q74,42 74,39 Q74,36.5 71,36.5 Q68.5,36.5 68,38.5 M77.5,42 L81,32 L84.5,42 M78.5,39 L83.5,39" />
-              <path android:strokeColor="#26C6DA" android:strokeWidth="2.5" android:fillColor="#161B22" android:pathData="M54,53 A14,14 0 1,1 53.99,53 Z" />
-              <path android:strokeColor="#38414E" android:strokeWidth="1.2" android:fillColor="#1B212A" android:pathData="M54,56.5 A10.5,10.5 0 1,1 53.99,56.5 Z" />
-              <path android:strokeColor="#FF9800" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M58.5,60.5 L61.5,57.5" />
+
+              <!-- Dark Metallic Base Background -->
+              <path android:pathData="M0,0h108v108h-108z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient
+                          android:startX="54" android:startY="0"
+                          android:endX="54" android:endY="108"
+                          android:type="linear">
+                          <item android:offset="0.0" android:color="#1E2530" />
+                          <item android:offset="0.5" android:color="#0E1218" />
+                          <item android:offset="1.0" android:color="#1A202A" />
+                      </gradient>
+                  </aapt:attr>
+              </path>
+
+              <!-- Ambient Cyan Radial Glow Behind Receiver -->
+              <path android:pathData="M54,54m-44,0a44,44 0,1 1,88 0a44,44 0,1 1,-88 0">
+                  <aapt:attr name="android:fillColor">
+                      <gradient
+                          android:centerX="54" android:centerY="52"
+                          android:gradientRadius="44"
+                          android:type="radial">
+                          <item android:offset="0.0" android:color="#4026C6DA" />
+                          <item android:offset="0.65" android:color="#1526C6DA" />
+                          <item android:offset="1.0" android:color="#000E1218" />
+                      </gradient>
+                  </aapt:attr>
+              </path>
+
+              <!-- Outer Rim & Top/Bottom Cyan Edge Highlights -->
+              <path
+                  android:strokeColor="#2E3846"
+                  android:strokeWidth="1.5"
+                  android:fillColor="#00000000"
+                  android:pathData="M14,8h80a6,6 0 0,1 6,6v80a6,6 0 0,1 -6,6h-80a6,6 0 0,1 -6,-6v-80a6,6 0 0,1 6,-6z" />
+              <path
+                  android:strokeColor="#4DD0E1"
+                  android:strokeWidth="1.8"
+                  android:strokeLineCap="round"
+                  android:pathData="M34,8.5 L74,8.5 M34,99.5 L74,99.5" />
+
+              <!-- Concentric Sound Wave Arcs -->
+              <path
+                  android:strokeColor="#2826C6DA"
+                  android:strokeWidth="1.2"
+                  android:fillColor="#00000000"
+                  android:pathData="M24,36 A32,32 0 0,1 84,36 M24,72 A32,32 0 0,0 84,72" />
+
+              <!-- Left & Right Equalizer Sound Waves -->
+              <path
+                  android:strokeColor="#4DD0E1"
+                  android:strokeWidth="1.3"
+                  android:strokeLineCap="round"
+                  android:pathData="
+                      M5,52 L5,56 M8,49 L8,59 M11,45 L11,63 M14,50 L14,58
+                      M94,50 L94,58 M97,45 L97,63 M100,49 L100,59 M103,52 L103,56" />
+
+              <!-- Receiver Feet -->
+              <path android:fillColor="#080A0E" android:pathData="M22,74h8v3.5h-8z M78,74h8v3.5h-8z" />
+
+              <!-- Top Vented Chassis -->
+              <path android:fillColor="#1C2129" android:pathData="M19,35 L89,35 L92,40 L16,40 Z" />
+              <path
+                  android:strokeColor="#0C0F14"
+                  android:strokeWidth="1.1"
+                  android:pathData="M23,37 L85,37 M21,38.8 L87,38.8" />
+
+              <!-- Upper Glossy Black Front Panel -->
+              <path android:fillColor="#0B0E13" android:pathData="M16,40h76v22h-76z" />
+              <path android:strokeColor="#3A4454" android:strokeWidth="0.8" android:pathData="M16,40.4 L92,40.4" />
+
+              <!-- Lower Matte Black Front Panel -->
+              <path android:fillColor="#161B23" android:pathData="M16,62h76v12h-76z" />
+              <path android:strokeColor="#2A3240" android:strokeWidth="0.7" android:pathData="M16,62.3 L92,62.3" />
+
+              <!-- Yamaha Top-Left Small Logo Mark -->
+              <path android:fillColor="#B0BEC5" android:pathData="M21,43.5 A1.3,1.3 0 1,1 20.99,43.5 Z M23.5,43h6v1h-6z" />
+
+              <!-- Center Large Volume Dial (RX-V6A Signature) -->
+              <path
+                  android:fillColor="#1E242E"
+                  android:strokeColor="#607D8B"
+                  android:strokeWidth="1.4"
+                  android:pathData="M54,43 A11.5,11.5 0 1,1 53.99,43 Z" />
+              <path
+                  android:fillColor="#11151C"
+                  android:strokeColor="#26C6DA"
+                  android:strokeWidth="0.8"
+                  android:pathData="M54,45.2 A9.3,9.3 0 1,1 53.99,45.2 Z" />
+              <!-- Dial Specular Highlight -->
+              <path
+                  android:strokeColor="#90CAF9"
+                  android:strokeWidth="1.1"
+                  android:strokeLineCap="round"
+                  android:pathData="M48,47 A8.5,8.5 0 0,1 60,47" />
+
+              <!-- Right VFD Display Window -->
+              <path
+                  android:fillColor="#06090D"
+                  android:strokeColor="#263238"
+                  android:strokeWidth="0.8"
+                  android:pathData="M67.5,48.5h13.5v7.5h-13.5z" />
+
+              <!-- Crisp Cyan Text: RX-V6A inside Display -->
+              <path
+                  android:strokeColor="#26C6DA"
+                  android:strokeWidth="0.85"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:fillColor="#00000000"
+                  android:pathData="
+                      M69.2,53.8 L69.2,50.8 L70.4,50.8 Q71.0,50.8 71.0,51.5 Q71.0,52.2 70.4,52.2 L69.2,52.2 M70.2,52.2 L71.1,53.8
+                      M72.1,50.8 L73.7,53.8 M73.7,50.8 L72.1,53.8
+                      M74.6,52.3 L75.6,52.3
+                      M76.4,50.8 L77.3,53.8 L78.2,50.8
+                      M80.1,51.2 Q79.7,50.8 79.2,50.8 Q78.7,50.8 78.7,52.3 Q78.7,53.8 79.5,53.8 Q80.2,53.8 80.2,52.9 Q80.2,52.2 79.5,52.2 Q78.9,52.2 78.7,52.7" />
+
+              <!-- Right Select/Enter Knob -->
+              <path
+                  android:fillColor="#1E242E"
+                  android:strokeColor="#546E7A"
+                  android:strokeWidth="1.0"
+                  android:pathData="M86,49 A3.5,3.5 0 1,1 85.99,49 Z" />
+
+              <!-- Bottom Panel Ports (Power, USB, Phones Jack) -->
+              <path
+                  android:fillColor="#0D1015"
+                  android:strokeColor="#4DD0E1"
+                  android:strokeWidth="0.8"
+                  android:pathData="M23,66 A1.8,1.8 0 1,1 22.99,66 Z" />
+              <path android:fillColor="#080A0E" android:strokeColor="#455A64" android:strokeWidth="0.6" android:pathData="M28,66.8h3.5v2h-3.5z" />
+              <path android:fillColor="#080A0E" android:strokeColor="#78909C" android:strokeWidth="0.8" android:pathData="M36,66.4 A1.4,1.4 0 1,1 35.99,66.4 Z" />
           </vector>
           """
           with open("app/src/main/res/drawable/ic_launcher.xml", "w") as f:
